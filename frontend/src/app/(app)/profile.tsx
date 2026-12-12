@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../context/AuthContext';
 import { apiUpdateProfile } from '../../services/api';
 import BottomNav from '../../components/BottomNav';
@@ -44,7 +43,7 @@ export default function ProfileScreen() {
         {/* Avatar circle */}
         <View style={styles.avatarWrapper}>
           <View style={styles.avatar}>
-            <Ionicons name="person" size={48} color="#1D4ED8" />
+            <Text style={styles.avatarInitial}>{user?.name?.trim().charAt(0).toUpperCase() || '?'}</Text>
           </View>
           <Text style={styles.avatarName}>{user?.name}</Text>
           <Text style={styles.avatarEmail}>{user?.email}</Text>
@@ -88,6 +87,7 @@ const styles = StyleSheet.create({
   content: { padding: 24, paddingBottom: 100 },
   avatarWrapper: { alignItems: 'center', marginBottom: 32 },
   avatar: { width: 96, height: 96, borderRadius: 48, backgroundColor: '#EAF2FF', alignItems: 'center', justifyContent: 'center', marginBottom: 12, borderWidth: 2, borderColor: '#BFD6F6' },
+  avatarInitial: { fontSize: 40, fontWeight: '700', color: '#1D4ED8' },
   avatarName: { fontSize: 20, fontWeight: '700', color: '#0F2A5C' },
   avatarEmail: { fontSize: 14, color: '#6B7A99', marginTop: 4 },
   label: { fontSize: 14, color: '#6B7A99', marginBottom: 6 },
