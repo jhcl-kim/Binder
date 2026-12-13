@@ -1,6 +1,25 @@
-import { Stack } from 'expo-router';
+import { useEffect } from 'react';
+import { Stack, usePathname, useRouter } from 'expo-router';
+import { AuthProvider, useAuth } from '../context/AuthContext';
+import { CourseProvider } from '../context/CourseContext';
 
-export default function AppLayout() {
+function RouteGuard() {
+  const { user, isLoading } = useAuth();
+  const pathname = usePathname();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (isLoading) return;
+
+    const onAuthScreen = pathname === '/login' || pathname === '/register';
+
+    if (!user && !onAuthScreen) {
+      router.replace('/login');
+    } else if (user && onAuthScreen) {
+      router.replace('/');
+    }
+  }, [user, isLoading, pathname, router]);
+
   return (
     <Stack
       screenOptions={{
@@ -18,5 +37,15 @@ export default function AppLayout() {
       <Stack.Screen name="profile" options={{ title: 'Profile' }} />
       <Stack.Screen name="settings" options={{ title: 'Settings' }} />
     </Stack>
+  );
+}
+
+export default function RootLayout() {
+  return (
+    <AuthProvider>
+      <CourseProvider>
+        <RouteGuard />
+      </CourseProvider>
+    </AuthProvider>
   );
 }
