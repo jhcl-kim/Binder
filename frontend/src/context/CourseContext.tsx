@@ -1,5 +1,6 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { apiGetCourses, apiGetTrashedCourses, apiGetTrashedNotes, apiCreateCourse, apiDeleteCourse, apiRestoreCourse, apiForceDeleteCourse, apiCreateNote, apiUpdateNote, apiDeleteNote, apiRestoreNote, apiForceDeleteNote,} from '../services/api';
+import { useAuth } from './AuthContext';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -82,13 +83,21 @@ async function fetchAll() {
 }
 
 export function CourseProvider({ children }: { children: ReactNode }) {
+    const { user, isLoading: authLoading } = useAuth();
     const [courses, setCourses] = useState<Course[]>([]);
     const [trashedCourses, setTrashedCourses] = useState<Course[]>([]);
     const [trashedNotes, setTrashedNotes] = useState<TrashedNote[]>([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
 
-    async function refreshData() {
+    const refreshData = useCallback(async () => {
+        if (!user) {
+            setCourses([]);
+            setTrashedCourses([]);
+            setTrashedNotes([]);
+            return;
+        }
+
         try {
             const data = await fetchAll();
             setCourses(data.courses);
@@ -97,18 +106,20 @@ export function CourseProvider({ children }: { children: ReactNode }) {
             setError(null);
         } 
         catch {
-            Error('Could not load courses. Check your connection.');
+            setError('Could not load courses. Check your connection.');
         }
-    }
+    }, [user]);
 
     useEffect(() => {
         async function load() {
+            if (authLoading) return;
+
             setIsLoading(true);
             await refreshData();
             setIsLoading(false);
         }
         void load();
-    }, []);
+    }, [user, authLoading, refreshData]);
 
     const value: CourseContextValue = {
         courses,

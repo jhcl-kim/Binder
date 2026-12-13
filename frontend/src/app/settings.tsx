@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, ActivityIndicator, Alert } from 'react-native';
-import { useAuth } from '../../context/AuthContext';
-import { apiChangePassword, apiDeleteAccount } from '../../services/api';
-import BottomNav from '../../components/BottomNav';
+import * as SecureStore from 'expo-secure-store';
+import { useAuth } from '../context/AuthContext';
+import { apiChangePassword, apiDeleteAccount } from '../services/api';
+import BottomNav from '../components/BottomNav';
 
 export default function SettingsScreen() {
   const { logout } = useAuth();
@@ -33,7 +34,8 @@ export default function SettingsScreen() {
     setPwError('');
     setPwSuccess('');
     try {
-      await apiChangePassword(currentPw, newPw, confirmPw);
+      const response = await apiChangePassword(currentPw, newPw, confirmPw);
+      await SecureStore.setItemAsync('token', response.token);
       setPwSuccess('Password changed successfully.');
       setCurrentPw('');
       setNewPw('');

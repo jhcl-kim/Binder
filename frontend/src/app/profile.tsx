@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
-import { useAuth } from '../../context/AuthContext';
-import { apiUpdateProfile } from '../../services/api';
-import BottomNav from '../../components/BottomNav';
+import { useAuth } from '../context/AuthContext';
+import { apiUpdateProfile } from '../services/api';
+import BottomNav from '../components/BottomNav';
 
 export default function ProfileScreen() {
   const { user, setUser } = useAuth();
@@ -11,11 +11,6 @@ export default function ProfileScreen() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState('');
   const [error, setError] = useState('');
-
-  useEffect(() => {
-    setName(user?.name ?? '');
-    setEmail(user?.email ?? '');
-  }, [user]);
 
   async function handleSave() {
     if (!name.trim() || !email.trim()) {

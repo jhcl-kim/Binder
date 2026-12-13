@@ -1,24 +1,24 @@
 import { useEffect } from 'react';
-import { Slot, useRouter, useSegments } from 'expo-router';
+import { Slot, useRouter, usePathname } from 'expo-router';
 import { AuthProvider, useAuth } from '../context/AuthContext';
 import { CourseProvider } from '../context/CourseContext';
 
 function RouteGuard() {
   const { user, isLoading } = useAuth();
-  const segments = useSegments();
+  const pathname = usePathname();
   const router = useRouter();
 
   useEffect(() => {
     if (isLoading) return;
 
-    const inAuthGroup = segments[0] === '(auth)';
+    const onAuthScreen = pathname === '/login' || pathname === '/register';
 
-    if (!user && !inAuthGroup) {
-      router.replace('/(auth)/login');
-    } else if (user && inAuthGroup) {
-      router.replace('/(app)');
+    if (!user && !onAuthScreen) {
+      router.replace('/login');
+    } else if (user && onAuthScreen) {
+      router.replace('/');
     }
-  }, [user, isLoading, segments]);
+  }, [user, isLoading, pathname, router]);
 
   return <Slot />;
 }

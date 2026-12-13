@@ -1,37 +1,49 @@
 import { useState } from 'react';
-import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import { Link } from 'expo-router';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../context/AuthContext';
 
-export default function LoginScreen() {
-  const { login } = useAuth();
+export default function RegisterScreen() {
+  const { register } = useAuth();
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  async function handleLogin() {
-    if (!email || !password) {
-      setError('Please enter your email and password.');
+  async function handleRegister() {
+    if (!name || !email || !password || !confirmPassword) {
+      setError('All fields are required.');
+      return;
+    }
+    if (password !== confirmPassword) {
+      setError('Passwords do not match.');
       return;
     }
     setLoading(true);
     setError('');
     try {
-      await login(email, password);
+      await register(name, email, password, confirmPassword);
     } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : 'Login failed.');
+      setError(e instanceof Error ? e.message : 'Registration failed.');
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <View style={styles.screen}>
+    <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
       <View style={styles.card}>
-        <Text style={styles.appName}>Graham</Text>
-        <Text style={styles.subtitle}>Course Planner</Text>
+        <Text style={styles.heading}>Create account</Text>
 
+        <TextInput
+          style={styles.input}
+          placeholder="Full name"
+          placeholderTextColor="#7A8AA8"
+          value={name}
+          onChangeText={setName}
+        />
         <TextInput
           style={styles.input}
           placeholder="Email"
@@ -49,26 +61,34 @@ export default function LoginScreen() {
           onChangeText={setPassword}
           secureTextEntry
         />
+        <TextInput
+          style={styles.input}
+          placeholder="Confirm password"
+          placeholderTextColor="#7A8AA8"
+          value={confirmPassword}
+          onChangeText={setConfirmPassword}
+          secureTextEntry
+        />
 
         {error !== '' && <Text style={styles.error}>{error}</Text>}
 
-        <Pressable style={styles.btn} onPress={() => void handleLogin()} disabled={loading}>
-          {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Login</Text>}
+        <Pressable style={styles.btn} onPress={() => void handleRegister()} disabled={loading}>
+          {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Register</Text>}
         </Pressable>
 
-        <Link href="/(auth)/register" asChild>
+        <Link href="/login" asChild>
           <Pressable style={styles.linkBtn}>
-            <Text style={styles.linkText}>Don't have an account? <Text style={styles.linkBold}>Register</Text></Text>
+            <Text style={styles.linkText}>Already have an account? <Text style={styles.linkBold}>Login</Text></Text>
           </Pressable>
         </Link>
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
   screen: {
-    flex: 1,
+    flexGrow: 1,
     backgroundColor: '#F6F9FF',
     justifyContent: 'center',
     padding: 24,
@@ -80,17 +100,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE7F8',
   },
-  appName: {
-    fontSize: 32,
+  heading: {
+    fontSize: 26,
     fontWeight: '800',
     color: '#0F2A5C',
     textAlign: 'center',
-  },
-  subtitle: {
-    fontSize: 15,
-    color: '#6B7A99',
-    textAlign: 'center',
-    marginBottom: 32,
+    marginBottom: 24,
   },
   input: {
     backgroundColor: '#F6F9FF',

@@ -6,7 +6,7 @@ type NavItem = {
     label: string;
     icon: keyof typeof Ionicons.glyphMap;
     iconActive: keyof typeof Ionicons.glyphMap;
-    route: '/(app)' | '/(app)/add_course' | '/(app)/trash' | '/(app)/profile';
+    route: '/' | '/add_course' | '/trash' | '/profile';
 };
 
 const NAV_ITEMS: NavItem[] = [
@@ -14,25 +14,25 @@ const NAV_ITEMS: NavItem[] = [
         label: 'Home', 
         icon: 'home-outline', 
         iconActive: 'home', 
-        route: '/(app)' 
+        route: '/' 
     },
     { 
         label: 'Add', 
         icon: 'add-circle-outline', 
         iconActive: 'add-circle', 
-        route: '/(app)/add_course' 
+        route: '/add_course' 
     },
     { 
         label: 'Trash', 
         icon: 'trash-outline', 
         iconActive: 'trash', 
-        route: '/(app)/trash' 
+        route: '/trash' 
     },
     { 
         label: 'Profile', 
         icon: 'person-outline', 
         iconActive: 'person', 
-        route: '/(app)/profile' 
+        route: '/profile' 
     },
 ];
 
@@ -43,7 +43,7 @@ export default function BottomNav() {
     return (
         <View style={styles.bar}>
             {NAV_ITEMS.map((item) => {
-                const active = pathname === item.route || (item.route === '/(app)' && pathname === '/');
+                const active = pathname === item.route;
                 return (
                     <Pressable key={item.route} style={styles.item} onPress={() => router.push(item.route)} accessibilityLabel={item.label}>
                         <Ionicons name={active ? item.iconActive : item.icon} size={26} color={active ? '#1D4ED8' : '#5B6B8C'}/>

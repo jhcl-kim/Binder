@@ -10,6 +10,8 @@ export default function AppLayout() {
       }}
     >
       <Stack.Screen name="index" options={{ headerShown: false }} />
+      <Stack.Screen name="login" options={{ headerShown: false }} />
+      <Stack.Screen name="register" options={{ headerShown: false }} />
       <Stack.Screen name="add_course" options={{ title: 'Add Course' }} />
       <Stack.Screen name="details" options={{ title: 'Course Details' }} />
       <Stack.Screen name="trash" options={{ title: 'Trash' }} />

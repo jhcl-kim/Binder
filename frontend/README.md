@@ -1,56 +1,63 @@
-# Welcome to your Expo app 👋
+# Binder Course Planner Mobile App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Expo React Native mobile app for the existing Laravel backend in `../backend`.
 
-## Get started
+## Setup
 
-1. Install dependencies
+1. Start the Laravel API from the `backend` folder:
+
+   ```bash
+   php artisan migrate
+   php artisan serve --host=0.0.0.0
+   ```
+
+2. In `frontend/.env`, set `EXPO_PUBLIC_API_URL` to the Laravel server address.
+   - Physical phone: use your computer's LAN address, such as `http://192.168.1.10:8000`.
+   - Android emulator: use `http://10.0.2.2:8000`.
+   - Web browser on the same computer: use `http://localhost:8000`.
+
+3. Start the mobile app:
 
    ```bash
    npm install
-   ```
-
-2. Start the app
-
-   ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+Open the QR code with Expo Go on a phone connected to the same Wi-Fi network.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Features
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- Register, log in, and keep the Sanctum token in Expo SecureStore.
+- Create, view, search, and trash courses.
+- Create, edit, trash, restore, and permanently delete notes.
+- Restore or permanently delete courses from Trash.
+- Update profile details and password.
+- Loading messages, API error messages, and pull-to-refresh.
 
-## Get a fresh project
+## API Summary
 
-When you're ready, run:
+Send `Accept: application/json` on every request. Protected routes also need:
 
-```bash
-npm run reset-project
+```text
+Authorization: Bearer YOUR_SANCTUM_TOKEN
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+| Method | Route | Purpose / body |
+| --- | --- | --- |
+| POST | `/api/auth/register` | `{ name, email, password, password_confirmation }` |
+| POST | `/api/auth/login` | `{ email, password }` |
+| POST | `/api/auth/logout` | Log out (protected) |
+| GET | `/api/auth/me` | Current user (protected) |
+| GET, POST | `/api/courses` | List courses; create with `code`, `title`, `units` and optional details (protected) |
+| GET, PUT, DELETE | `/api/courses/{id}` | View, update, or move a course to Trash (protected) |
+| GET | `/api/courses/trashed` | List deleted courses (protected) |
+| POST | `/api/courses/{id}/restore` | Restore a course (protected) |
+| DELETE | `/api/courses/{id}/force` | Permanently delete a course (protected) |
+| GET, POST | `/api/courses/{courseId}/notes` | List or create notes; create body is `{ text }` (protected) |
+| PUT, DELETE | `/api/notes/{id}` | Update or move a note to Trash (protected) |
+| GET | `/api/notes/trashed` | List deleted notes (protected) |
+| POST | `/api/notes/{id}/restore` | Restore a note (protected) |
+| DELETE | `/api/notes/{id}/force` | Permanently delete a note (protected) |
+| GET, PUT | `/api/profile` | View or update profile (protected) |
+| PUT | `/api/profile/password` | `{ current_password, password, password_confirmation }` (protected) |
+| DELETE | `/api/profile` | `{ password }` (protected) |

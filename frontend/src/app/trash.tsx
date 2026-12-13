@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { View, Text, Pressable, ScrollView, StyleSheet, RefreshControl } from 'react-native';
+import { Alert, View, Text, Pressable, ScrollView, StyleSheet, RefreshControl } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { useCourses } from '../../context/CourseContext';
-import BottomNav from '../../components/BottomNav';
+import { useCourses } from '../context/CourseContext';
+import BottomNav from '../components/BottomNav';
 
 type Tab = 'courses' | 'notes';
 
@@ -34,6 +34,13 @@ export default function TrashScreen() {
     } catch {
       setError('Action failed. Try again.');
     }
+  }
+
+  function confirmPermanentDelete(action: () => Promise<void>) {
+    Alert.alert('Delete permanently?', 'This cannot be undone.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Delete', style: 'destructive', onPress: () => void run(action) },
+    ]);
   }
 
   return (
@@ -76,7 +83,7 @@ export default function TrashScreen() {
                 <Pressable onPress={() => void run(() => restoreCourse(course.id))} hitSlop={8}>
                   <Ionicons name="arrow-undo-outline" size={22} color="#1D4ED8" />
                 </Pressable>
-                <Pressable onPress={() => void run(() => permanentlyDeleteCourse(course.id))} hitSlop={8} style={{ marginLeft: 10 }}>
+                <Pressable onPress={() => confirmPermanentDelete(() => permanentlyDeleteCourse(course.id))} hitSlop={8} style={{ marginLeft: 10 }}>
                   <Ionicons name="trash-outline" size={22} color="#C0392B" />
                 </Pressable>
               </View>
@@ -95,7 +102,7 @@ export default function TrashScreen() {
                 <Pressable onPress={() => void run(() => restoreNote(note.id))} hitSlop={8}>
                   <Ionicons name="arrow-undo-outline" size={22} color="#1D4ED8" />
                 </Pressable>
-                <Pressable onPress={() => void run(() => permanentlyDeleteNote(note.id))} hitSlop={8} style={{ marginLeft: 10 }}>
+                <Pressable onPress={() => confirmPermanentDelete(() => permanentlyDeleteNote(note.id))} hitSlop={8} style={{ marginLeft: 10 }}>
                   <Ionicons name="trash-outline" size={22} color="#C0392B" />
                 </Pressable>
               </View>

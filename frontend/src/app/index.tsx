@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { View, Text, TextInput, ScrollView, Pressable, StyleSheet, RefreshControl } from 'react-native';
+import { Alert, View, Text, TextInput, ScrollView, Pressable, StyleSheet, RefreshControl } from 'react-native';
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { useCourses } from '../../context/CourseContext';
-import BottomNav from '../../components/BottomNav';
+import { useCourses } from '../context/CourseContext';
+import BottomNav from '../components/BottomNav';
 
 export default function HomeScreen() {
   const {courses, isLoading, error, deleteCourse, refreshData } = useCourses();
@@ -31,6 +31,13 @@ export default function HomeScreen() {
     }
   }
 
+  function confirmDelete(id: number) {
+    Alert.alert('Move course to Trash?', 'You can restore it later from Trash.', [
+      { text: 'Cancel', style: 'cancel' },
+      { text: 'Move to Trash', style: 'destructive', onPress: () => void handleDelete(id) },
+    ]);
+  }
+
   return (
     <View style={styles.screen}>
       <View style={styles.searchArea}>
@@ -53,7 +60,7 @@ export default function HomeScreen() {
         ) : (
           filtered.map((course) => (
             <View key={course.id} style={styles.card}>
-              <Link href={{ pathname: '/(app)/details', params: { id: course.id } }} asChild>
+              <Link href={{ pathname: '/details', params: { id: course.id } }} asChild>
                 <Pressable style={styles.cardLink}>
                   <View style={[styles.badge, { backgroundColor: course.color }]}>
                     <Text style={styles.badgeText}>{course.code}</Text>
@@ -65,7 +72,7 @@ export default function HomeScreen() {
                   <Ionicons name="chevron-forward" size={22} color="#5B6B8C" />
                 </Pressable>
               </Link>
-              <Pressable onPress={() => void handleDelete(course.id)} hitSlop={8}>
+              <Pressable onPress={() => confirmDelete(course.id)} hitSlop={8}>
                 <Ionicons name="trash-outline" size={21} color="#C0392B" />
               </Pressable>
             </View>

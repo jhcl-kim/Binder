@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, ActivityIndicator, RefreshControl, Modal } from 'react-native';
 import { useLocalSearchParams, Redirect } from 'expo-router';
-import { useCourses } from '../../context/CourseContext';
-import BottomNav from '../../components/BottomNav';
+import { useCourses } from '../context/CourseContext';
+import BottomNav from '../components/BottomNav';
 
 export default function DetailsScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
@@ -22,7 +22,7 @@ export default function DetailsScreen() {
   }
 
   if (!course) {
-    return <Redirect href="/(app)" />;
+    return <Redirect href="/" />;
   }
 
   async function handleAddNote() {

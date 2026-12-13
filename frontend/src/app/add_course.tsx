@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Pressable, ScrollView, StyleSheet, ActivityIndicator } from 'react-native';
 import { router } from 'expo-router';
-import { useCourses } from '../../context/CourseContext';
-import BottomNav from '../../components/BottomNav';
+import { useCourses } from '../context/CourseContext';
+import BottomNav from '../components/BottomNav';
 
 export default function AddCourseScreen() {
   const { addCourse } = useCourses();
@@ -38,7 +38,7 @@ export default function AddCourseScreen() {
         schedule: schedule.trim() || 'TBA',
         room: room.trim() || 'TBA',
       });
-      router.replace('/(app)');
+      router.replace('/');
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Could not save course.');
     } finally {
