@@ -24,7 +24,14 @@ async function request(method: string, path: string, body?: object) {
     body: body ? JSON.stringify(body) : undefined,
   });
 
-  const data = await res.json();
+  const responseText = await res.text();
+  let data: any;
+
+  try {
+    data = JSON.parse(responseText);
+  } catch {
+    throw new Error(`The server returned an invalid response (HTTP ${res.status}). Check the API URL and Laravel server.`);
+  }
 
   if (!res.ok) {
     throw new Error(data.message ?? 'Something went wrong.');
