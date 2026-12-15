@@ -25,6 +25,7 @@ function RouteGuard() {
   return (
     <Stack
       screenOptions={{
+        animation: 'none',
         headerStyle: { backgroundColor: darkMode ? '#000' : '#fff' },
         headerTintColor: darkMode ? '#E6EEFF' : '#0F2A5C',
         headerTitleStyle: { fontWeight: '700', color: darkMode ? '#E6EEFF' : '#0F2A5C' },
