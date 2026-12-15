@@ -3,9 +3,11 @@ import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndic
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 export default function RegisterScreen() {
   const { register } = useAuth();
+  const { darkMode } = useTheme();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -36,19 +38,19 @@ export default function RegisterScreen() {
   }
 
   return (
-    <ScrollView contentContainerStyle={styles.screen} keyboardShouldPersistTaps="handled">
-      <View style={styles.card}>
-        <Text style={styles.heading}>Create account</Text>
+    <ScrollView contentContainerStyle={[styles.screen, darkMode && styles.screenDark]} keyboardShouldPersistTaps="handled">
+      <View style={[styles.card, darkMode && styles.cardDark]}>
+        <Text style={[styles.heading, darkMode && styles.textLight]}>Create account</Text>
 
         <TextInput
-          style={styles.input}
+          style={[styles.input, darkMode && styles.inputDark]}
           placeholder="Full name"
           placeholderTextColor="#7A8AA8"
           value={name}
           onChangeText={setName}
         />
         <TextInput
-          style={styles.input}
+          style={[styles.input, darkMode && styles.inputDark]}
           placeholder="Email"
           placeholderTextColor="#7A8AA8"
           value={email}
@@ -79,7 +81,7 @@ export default function RegisterScreen() {
 
         <Link href="/login" asChild>
           <Pressable style={styles.linkBtn}>
-            <Text style={styles.linkText}>Already have an account? <Text style={styles.linkBold}>Login</Text></Text>
+          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Already have an account? <Text style={styles.linkBold}>Login</Text></Text>
           </Pressable>
         </Link>
       </View>
@@ -114,10 +116,11 @@ function PasswordInput({ placeholder, value, onChangeText, visible, onToggle }: 
 const styles = StyleSheet.create({
   screen: {
     flexGrow: 1,
-    backgroundColor: '#F6F9FF',
+    backgroundColor: '#fff',
     justifyContent: 'center',
     padding: 24,
   },
+  screenDark: { backgroundColor: '#000' },
   card: {
     backgroundColor: '#fff',
     borderRadius: 16,
@@ -125,6 +128,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE7F8',
   },
+  cardDark: { backgroundColor: '#000', borderColor: '#2D3D58' },
+  textLight: { color: '#E6EEFF' },
+  textMuted: { color: '#A8B5CE' },
   heading: {
     fontSize: 26,
     fontWeight: '800',
@@ -132,6 +138,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 24,
   },
+  inputDark: { backgroundColor: '#000', borderColor: '#38527B', color: '#E6EEFF' },
   input: {
     backgroundColor: '#F6F9FF',
     borderWidth: 1,

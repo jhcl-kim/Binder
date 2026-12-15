@@ -4,9 +4,11 @@ import * as SecureStore from 'expo-secure-store';
 import { useAuth } from '../context/AuthContext';
 import { apiChangePassword, apiDeleteAccount } from '../services/api';
 import BottomNav from '../components/BottomNav';
+import { useTheme } from '../context/ThemeContext';
 
 export default function SettingsScreen() {
   const { logout } = useAuth();
+  const { darkMode } = useTheme();
 
   // Change password state
   const [currentPw, setCurrentPw] = useState('');
@@ -80,14 +82,14 @@ export default function SettingsScreen() {
   }
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, darkMode && styles.screenDark]}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
 
         {/* Change password */}
-        <Text style={styles.sectionTitle}>Change Password</Text>
-        <TextInput style={styles.input} placeholder="Current password" placeholderTextColor="#7A8AA8" value={currentPw} onChangeText={setCurrentPw} secureTextEntry />
-        <TextInput style={styles.input} placeholder="New password" placeholderTextColor="#7A8AA8" value={newPw} onChangeText={setNewPw} secureTextEntry />
-        <TextInput style={styles.input} placeholder="Confirm new password" placeholderTextColor="#7A8AA8" value={confirmPw} onChangeText={setConfirmPw} secureTextEntry />
+        <Text style={[styles.sectionTitle, darkMode && styles.textLight]}>Change Password</Text>
+        <TextInput style={[styles.input, darkMode && styles.inputDark]} placeholder="Current password" placeholderTextColor="#7A8AA8" value={currentPw} onChangeText={setCurrentPw} secureTextEntry />
+        <TextInput style={[styles.input, darkMode && styles.inputDark]} placeholder="New password" placeholderTextColor="#7A8AA8" value={newPw} onChangeText={setNewPw} secureTextEntry />
+        <TextInput style={[styles.input, darkMode && styles.inputDark]} placeholder="Confirm new password" placeholderTextColor="#7A8AA8" value={confirmPw} onChangeText={setConfirmPw} secureTextEntry />
         {pwError !== '' && <Text style={styles.error}>{pwError}</Text>}
         {pwSuccess !== '' && <Text style={styles.success}>{pwSuccess}</Text>}
         <Pressable style={styles.btn} onPress={() => void handleChangePassword()} disabled={pwLoading}>
@@ -119,10 +121,13 @@ export default function SettingsScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F6F9FF' },
+  screen: { flex: 1, backgroundColor: '#fff' },
+  screenDark: { backgroundColor: '#000' },
+  textLight: { color: '#E6EEFF' },
   content: { padding: 24, paddingBottom: 100 },
   sectionTitle: { fontSize: 18, fontWeight: '700', color: '#0F2A5C', marginBottom: 14 },
   input: { backgroundColor: '#fff', borderWidth: 1, borderColor: '#BFD6F6', borderRadius: 10, paddingHorizontal: 14, height: 48, fontSize: 16, color: '#0F2A5C', marginBottom: 12 },
+  inputDark: { backgroundColor: '#000', borderColor: '#38527B', color: '#E6EEFF' },
   error: { color: '#C0392B', fontSize: 14, marginBottom: 10 },
   success: { color: '#059669', fontSize: 14, marginBottom: 10 },
   btn: { backgroundColor: '#1D4ED8', borderRadius: 10, height: 48, alignItems: 'center', justifyContent: 'center' },

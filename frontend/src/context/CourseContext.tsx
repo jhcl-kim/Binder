@@ -42,6 +42,7 @@ type NewCourse = {
     instructor?: string;
     schedule?: string;
     room?: string;
+    color?: string;
 };
 
 type CourseContextValue = {

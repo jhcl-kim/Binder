@@ -3,9 +3,11 @@ import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 
 export default function LoginScreen() {
   const { login } = useAuth();
+  const { darkMode } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -29,13 +31,13 @@ export default function LoginScreen() {
   }
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.card}>
-        <Text style={styles.appName}>Binder</Text>
-        <Text style={styles.subtitle}>Course Planner</Text>
+    <View style={[styles.screen, darkMode && styles.screenDark]}>
+      <View style={[styles.card, darkMode && styles.cardDark]}>
+        <Text style={[styles.appName, darkMode && styles.textLight]}>Binder</Text>
+        <Text style={[styles.subtitle, darkMode && styles.textMuted]}>Course Planner</Text>
 
         <TextInput
-          style={styles.input}
+          style={[styles.input, darkMode && styles.inputDark]}
           placeholder="Email"
           placeholderTextColor="#7A8AA8"
           value={email}
@@ -43,9 +45,9 @@ export default function LoginScreen() {
           autoCapitalize="none"
           keyboardType="email-address"
         />
-        <View style={styles.passwordBox}>
+        <View style={[styles.passwordBox, darkMode && styles.inputDark]}>
           <TextInput
-            style={styles.passwordInput}
+            style={[styles.passwordInput, darkMode && styles.textLight]}
             placeholder="Password"
             placeholderTextColor="#7A8AA8"
             value={password}
@@ -65,7 +67,7 @@ export default function LoginScreen() {
 
         <Link href="/register" asChild>
           <Pressable style={styles.linkBtn}>
-          <Text style={styles.linkText}>Don&apos;t have an account? <Text style={styles.linkBold}>Register</Text></Text>
+          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Don&apos;t have an account? <Text style={styles.linkBold}>Register</Text></Text>
           </Pressable>
         </Link>
       </View>
@@ -76,10 +78,11 @@ export default function LoginScreen() {
 const styles = StyleSheet.create({
   screen: {
     flex: 1,
-    backgroundColor: '#F6F9FF',
+    backgroundColor: '#fff',
     justifyContent: 'center',
     padding: 24,
   },
+  screenDark: { backgroundColor: '#000' },
   card: {
     backgroundColor: '#fff',
     borderRadius: 16,
@@ -87,18 +90,22 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE7F8',
   },
+  cardDark: { backgroundColor: '#000', borderColor: '#2D3D58' },
   appName: {
     fontSize: 32,
     fontWeight: '800',
     color: '#0F2A5C',
     textAlign: 'center',
   },
+  textLight: { color: '#E6EEFF' },
+  textMuted: { color: '#A8B5CE' },
   subtitle: {
     fontSize: 15,
     color: '#6B7A99',
     textAlign: 'center',
     marginBottom: 32,
   },
+  inputDark: { backgroundColor: '#000', borderColor: '#38527B', color: '#E6EEFF' },
   input: {
     backgroundColor: '#F6F9FF',
     borderWidth: 1,

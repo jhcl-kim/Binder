@@ -3,10 +3,12 @@ import { Alert, View, Text, Pressable, ScrollView, StyleSheet, RefreshControl } 
 import { Ionicons } from '@expo/vector-icons';
 import { useCourses } from '../context/CourseContext';
 import BottomNav from '../components/BottomNav';
+import { useTheme } from '../context/ThemeContext';
 
 type Tab = 'courses' | 'notes';
 
 export default function TrashScreen() {
+  const { darkMode } = useTheme();
   const {
     trashedCourses,
     trashedNotes,
@@ -44,9 +46,9 @@ export default function TrashScreen() {
   }
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, darkMode && styles.screenDark]}>
       {/* Tab switcher */}
-      <View style={styles.switcher}>
+      <View style={[styles.switcher, darkMode && styles.switcherDark]}>
         <Pressable
           style={[styles.tabBtn, tab === 'courses' && styles.tabBtnActive]}
           onPress={() => setTab('courses')}
@@ -72,12 +74,12 @@ export default function TrashScreen() {
             <Text style={styles.empty}>No deleted courses.</Text>
           ) : (
             trashedCourses.map((course) => (
-              <View key={course.id} style={styles.card}>
+              <View key={course.id} style={[styles.card, darkMode && styles.cardDark]}>
                 <View style={[styles.badge, { backgroundColor: course.color }]}>
                   <Text style={styles.badgeText}>{course.code}</Text>
                 </View>
                 <View style={styles.cardBody}>
-                  <Text style={styles.cardTitle}>{course.title}</Text>
+                  <Text style={[styles.cardTitle, darkMode && styles.textLight]}>{course.title}</Text>
                   <Text style={styles.cardMeta}>{course.units} Units • {course.year}</Text>
                 </View>
                 <Pressable onPress={() => void run(() => restoreCourse(course.id))} hitSlop={8}>
@@ -117,14 +119,18 @@ export default function TrashScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: '#F6F9FF' },
+  screen: { flex: 1, backgroundColor: '#fff' },
+  screenDark: { backgroundColor: '#000' },
   switcher: { flexDirection: 'row', margin: 16, padding: 4, borderRadius: 10, backgroundColor: '#EAF2FF' },
+  switcherDark: { backgroundColor: '#000' },
   tabBtn: { flex: 1, paddingVertical: 10, alignItems: 'center', borderRadius: 8 },
   tabBtnActive: { backgroundColor: '#1D4ED8' },
   tabText: { color: '#5B6B8C', fontWeight: '600' },
   tabTextActive: { color: '#fff' },
   list: { paddingHorizontal: 16, gap: 12, paddingBottom: 100 },
   card: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#fff', borderWidth: 1, borderColor: '#DCE7F8', borderRadius: 10, padding: 12 },
+  cardDark: { backgroundColor: '#000', borderColor: '#2D3D58' },
+  textLight: { color: '#E6EEFF' },
   noteCard: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#FFFBE6', borderWidth: 1, borderColor: '#F3E7A6', borderRadius: 10, padding: 12 },
   badge: { width: 58, height: 58, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#fff', fontWeight: '700', fontSize: 13 },

@@ -100,6 +100,7 @@ export function apiCreateCourse(data: {
   instructor?: string;
   schedule?: string;
   room?: string;
+  color?: string;
 }) {
   return request('POST', '/courses', data);
 }

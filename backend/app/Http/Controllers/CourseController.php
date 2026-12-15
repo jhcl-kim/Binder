@@ -43,11 +43,12 @@ class CourseController extends Controller
             'instructor' => ['nullable', 'string', 'max:255'],
             'schedule' => ['nullable', 'string', 'max:255'],
             'room' => ['nullable', 'string', 'max:100'],
+            'color' => ['nullable', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
         ]);
 
-        // Pick a colour based on the user's total course count so badges vary.
+        // Use the selected colour, or pick one automatically when none is sent.
         $courseCount = $request->user()->courses()->withTrashed()->count();
-        $color = self::COLORS[$courseCount % count(self::COLORS)];
+        $color = $validated['color'] ?? self::COLORS[$courseCount % count(self::COLORS)];
 
         $course = $request->user()->courses()->create([
             'code' => strtoupper(trim($validated['code'])),
@@ -80,6 +81,7 @@ class CourseController extends Controller
             'instructor' => ['sometimes', 'string', 'max:255'],
             'schedule' => ['sometimes', 'string', 'max:255'],
             'room' => ['sometimes', 'string', 'max:100'],
+            'color' => ['sometimes', 'string', 'regex:/^#[0-9A-Fa-f]{6}$/'],
         ]);
 
         if (isset($validated['code'])) {

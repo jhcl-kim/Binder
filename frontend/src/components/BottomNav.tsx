@@ -1,6 +1,7 @@
 import { View, Pressable, StyleSheet, Text } from 'react-native';
 import { useRouter, usePathname } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useTheme } from '../context/ThemeContext';
 
 type NavItem = {
     label: string;
@@ -39,15 +40,16 @@ const NAV_ITEMS: NavItem[] = [
 export default function BottomNav() {
     const router = useRouter();
     const pathname = usePathname();
+    const { darkMode } = useTheme();
 
     return (
-        <View style={styles.bar}>
+        <View style={[styles.bar, darkMode && styles.barDark]}>
             {NAV_ITEMS.map((item) => {
                 const active = pathname === item.route;
                 return (
                     <Pressable key={item.route} style={styles.item} onPress={() => router.push(item.route)} accessibilityLabel={item.label}>
-                        <Ionicons name={active ? item.iconActive : item.icon} size={26} color={active ? '#1D4ED8' : '#5B6B8C'}/>
-                        <Text style={[styles.label, active && styles.labelActive]}>{item.label}</Text>
+                        <Ionicons name={active ? item.iconActive : item.icon} size={26} color={active ? '#60A5FA' : darkMode ? '#A8B5CE' : '#5B6B8C'}/>
+                        <Text style={[styles.label, darkMode && styles.labelDark, active && styles.labelActive]}>{item.label}</Text>
                     </Pressable>
                 );
             })}
@@ -64,6 +66,7 @@ const styles = StyleSheet.create({
         paddingBottom: 24,
         paddingTop: 10,
     },
+    barDark: { backgroundColor: '#000', borderTopColor: '#2D3D58' },
     item: {
         flex: 1,
         alignItems: 'center',
@@ -74,7 +77,8 @@ const styles = StyleSheet.create({
         color: '#5B6B8C',
     },
     labelActive: {
-        color: '#1D4ED8',
+        color: '#60A5FA',
         fontWeight: '600',
     },
+    labelDark: { color: '#A8B5CE' },
 });

@@ -4,14 +4,15 @@ import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useCourses } from '../context/CourseContext';
 import BottomNav from '../components/BottomNav';
+import { useTheme } from '../context/ThemeContext';
 
 export default function HomeScreen() {
   const {courses, isLoading, error, deleteCourse, refreshData } = useCourses();
+  const { darkMode } = useTheme();
   const [query, setQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [actionError, setActionError] = useState('');
   const [thought, setThought] = useState('Small progress every day becomes big progress over time.');
-  const [thoughtAuthor, setThoughtAuthor] = useState('Binder study tip');
   const [thoughtLoading, setThoughtLoading] = useState(true);
 
   const filtered = courses.filter(
@@ -61,16 +62,16 @@ export default function HomeScreen() {
   }
 
   return (
-    <View style={styles.screen}>
-      <View style={styles.searchArea}>
-        <View style={styles.searchBox}>
+    <View style={[styles.screen, darkMode && styles.screenDark]}>
+      <View style={[styles.searchArea, darkMode && styles.searchAreaDark]}>
+        <View style={[styles.searchBox, darkMode && styles.cardDark]}>
           <Ionicons name="search" size={20} color="#5B6B8C" />
-          <TextInput style={styles.searchInput} placeholder="Search courses..." placeholderTextColor="#7A8AA8" value={query} onChangeText={setQuery}/>
+          <TextInput style={[styles.searchInput, darkMode && styles.textLight]} placeholder="Search courses..." placeholderTextColor="#7A8AA8" value={query} onChangeText={setQuery}/>
         </View>
       </View>
 
-      <Text style={styles.heading}>My Courses</Text>
-      <View style={styles.thoughtCard}>
+      <Text style={[styles.heading, darkMode && styles.textLight]}>My Courses</Text>
+      <View style={[styles.thoughtCard, darkMode && styles.thoughtCardDark]}>
         <Text style={styles.thoughtTitle}>Thought and Advice</Text>
         <Text style={styles.thoughtText}>{thoughtLoading ? 'Loading a study thought...' : `“${thought}”`}</Text>
       </View>
@@ -85,14 +86,14 @@ export default function HomeScreen() {
           <Text style={styles.empty}>No courses found.</Text>
         ) : (
           filtered.map((course) => (
-            <View key={course.id} style={styles.card}>
+            <View key={course.id} style={[styles.card, darkMode && styles.cardDark]}>
               <Link href={{ pathname: '/details', params: { id: course.id } }} asChild>
                 <Pressable style={styles.cardLink}>
                   <View style={[styles.badge, { backgroundColor: course.color }]}>
                     <Text style={styles.badgeText}>{course.code}</Text>
                   </View>
                   <View style={styles.cardBody}>
-                    <Text style={styles.cardTitle}>{course.title}</Text>
+                    <Text style={[styles.cardTitle, darkMode && styles.textLight]}>{course.title}</Text>
                     <Text style={styles.cardMeta}>{course.units} Units • {course.year}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={22} color="#5B6B8C" />
@@ -114,14 +115,16 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   screen: { 
     flex: 1, 
-    backgroundColor: '#F6F9FF' 
+    backgroundColor: '#fff' 
   },
+  screenDark: { backgroundColor: '#000' },
   searchArea: { 
-    backgroundColor: '#EAF2FF', 
+    backgroundColor: '#fff', 
     paddingTop: 60, 
     paddingBottom: 16, 
     paddingHorizontal: 16 
   },
+  searchAreaDark: { backgroundColor: '#000' },
   searchBox: { 
     flexDirection: 'row', 
     alignItems: 'center', 
@@ -132,6 +135,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12, 
     height: 46 
   },
+  cardDark: { backgroundColor: '#000', borderColor: '#2D3D58' },
+  textLight: { color: '#E6EEFF' },
   searchInput: { 
     flex: 1, 
     marginLeft: 10, 
@@ -160,6 +165,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 4 },
     elevation: 2,
   },
+  thoughtCardDark: { backgroundColor: '#15382F', borderColor: '#28745D' },
   thoughtTitle: { fontSize: 14, fontWeight: '700', color: '#047857', marginBottom: 6 },
   thoughtText: { fontSize: 15, lineHeight: 21, color: '#064E3B' },
   thoughtAuthor: { fontSize: 13, color: '#047857', marginTop: 8, textAlign: 'right' },
