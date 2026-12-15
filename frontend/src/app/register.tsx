@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import { Link } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../context/AuthContext';
 
 export default function RegisterScreen() {
@@ -9,6 +10,8 @@ export default function RegisterScreen() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -53,21 +56,19 @@ export default function RegisterScreen() {
           autoCapitalize="none"
           keyboardType="email-address"
         />
-        <TextInput
-          style={styles.input}
+        <PasswordInput
           placeholder="Password"
-          placeholderTextColor="#7A8AA8"
           value={password}
           onChangeText={setPassword}
-          secureTextEntry
+          visible={showPassword}
+          onToggle={() => setShowPassword(!showPassword)}
         />
-        <TextInput
-          style={styles.input}
+        <PasswordInput
           placeholder="Confirm password"
-          placeholderTextColor="#7A8AA8"
           value={confirmPassword}
           onChangeText={setConfirmPassword}
-          secureTextEntry
+          visible={showConfirmPassword}
+          onToggle={() => setShowConfirmPassword(!showConfirmPassword)}
         />
 
         {error !== '' && <Text style={styles.error}>{error}</Text>}
@@ -83,6 +84,30 @@ export default function RegisterScreen() {
         </Link>
       </View>
     </ScrollView>
+  );
+}
+
+function PasswordInput({ placeholder, value, onChangeText, visible, onToggle }: {
+  placeholder: string;
+  value: string;
+  onChangeText: (text: string) => void;
+  visible: boolean;
+  onToggle: () => void;
+}) {
+  return (
+    <View style={styles.passwordBox}>
+      <TextInput
+        style={styles.passwordInput}
+        placeholder={placeholder}
+        placeholderTextColor="#7A8AA8"
+        value={value}
+        onChangeText={onChangeText}
+        secureTextEntry={!visible}
+      />
+      <Pressable onPress={onToggle} accessibilityLabel={visible ? `Hide ${placeholder}` : `Show ${placeholder}`} hitSlop={10}>
+        <Ionicons name={visible ? 'eye-off-outline' : 'eye-outline'} size={22} color="#5B6B8C" />
+      </Pressable>
+    </View>
   );
 }
 
@@ -117,6 +142,22 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: '#0F2A5C',
     marginBottom: 12,
+  },
+  passwordBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#F6F9FF',
+    borderWidth: 1,
+    borderColor: '#BFD6F6',
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    height: 48,
+    marginBottom: 12,
+  },
+  passwordInput: {
+    flex: 1,
+    fontSize: 16,
+    color: '#0F2A5C',
   },
   error: {
     color: '#C0392B',

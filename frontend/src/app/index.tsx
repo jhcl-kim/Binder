@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, View, Text, TextInput, ScrollView, Pressable, StyleSheet, RefreshControl } from 'react-native';
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -10,14 +10,36 @@ export default function HomeScreen() {
   const [query, setQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
   const [actionError, setActionError] = useState('');
+  const [thought, setThought] = useState('Small progress every day becomes big progress over time.');
+  const [thoughtAuthor, setThoughtAuthor] = useState('Binder study tip');
+  const [thoughtLoading, setThoughtLoading] = useState(true);
 
   const filtered = courses.filter(
     (c) => c.title.toLowerCase().includes(query.toLowerCase()) || c.code.toLowerCase().includes(query.toLowerCase())
   );
 
+  async function loadThought() {
+    try {
+      const response = await fetch(`https://api.adviceslip.com/advice?time=${Date.now()}`);
+      if (!response.ok) throw new Error('Could not load thought.');
+
+      const data = await response.json();
+      setThought(data.slip.advice);
+    } catch {
+      // Keep the study tip already displayed when the public API is unavailable.
+    } finally {
+      setThoughtLoading(false);
+    }
+  }
+
+  useEffect(() => {
+    const timer = setTimeout(() => void loadThought(), 0);
+    return () => clearTimeout(timer);
+  }, []);
+
   async function handleRefresh() {
     setRefreshing(true);
-    await refreshData();
+    await Promise.all([refreshData(), loadThought()]);
     setRefreshing(false);
   }
 
@@ -48,6 +70,10 @@ export default function HomeScreen() {
       </View>
 
       <Text style={styles.heading}>My Courses</Text>
+      <View style={styles.thoughtCard}>
+        <Text style={styles.thoughtTitle}>Thought and Advice</Text>
+        <Text style={styles.thoughtText}>{thoughtLoading ? 'Loading a study thought...' : `“${thought}”`}</Text>
+      </View>
       {actionError !== '' && <Text style={styles.error}>{actionError}</Text>}
 
       <ScrollView contentContainerStyle={styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor="#1D4ED8" />}>
@@ -117,8 +143,26 @@ const styles = StyleSheet.create({
     fontWeight: '700', 
     color: '#0F2A5C', 
     paddingHorizontal: 16, 
-    paddingVertical: 20 
+    paddingTop: 20,
+    paddingBottom: 10,
   },
+  thoughtCard: {
+    backgroundColor: 'rgba(209, 250, 229, 0.72)',
+    borderWidth: 1,
+    borderColor: 'rgba(5, 150, 105, 0.35)',
+    borderRadius: 14,
+    marginHorizontal: 16,
+    marginBottom: 16,
+    padding: 14,
+    shadowColor: '#059669',
+    shadowOpacity: 0.12,
+    shadowRadius: 10,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 2,
+  },
+  thoughtTitle: { fontSize: 14, fontWeight: '700', color: '#047857', marginBottom: 6 },
+  thoughtText: { fontSize: 15, lineHeight: 21, color: '#064E3B' },
+  thoughtAuthor: { fontSize: 13, color: '#047857', marginTop: 8, textAlign: 'right' },
   list: { 
     paddingHorizontal: 16, 
     gap: 12, 
