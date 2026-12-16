@@ -42,9 +42,11 @@ export default function SettingsScreen() {
       setCurrentPw('');
       setNewPw('');
       setConfirmPw('');
-    } catch (e: unknown) {
+    } 
+    catch (e: unknown) {
       setPwError(e instanceof Error ? e.message : 'Could not change password.');
-    } finally {
+    } 
+    finally {
       setPwLoading(false);
     }
   }

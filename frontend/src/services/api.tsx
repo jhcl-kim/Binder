@@ -2,10 +2,7 @@ import * as SecureStore from 'expo-secure-store';
 
 const BASE_URL = process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000';
 
-// ---------------------------------------------------------------------------
 // Core fetch helper
-// ---------------------------------------------------------------------------
-
 async function request(method: string, path: string, body?: object) {
   const token = await SecureStore.getItemAsync('token');
 
@@ -29,7 +26,8 @@ async function request(method: string, path: string, body?: object) {
 
   try {
     data = JSON.parse(responseText);
-  } catch {
+  } 
+  catch {
     throw new Error(`The server returned an invalid response (HTTP ${res.status}). Check the API URL and Laravel server.`);
   }
 
@@ -40,11 +38,8 @@ async function request(method: string, path: string, body?: object) {
   return data;
 }
 
-// ---------------------------------------------------------------------------
 // Auth
-// ---------------------------------------------------------------------------
-
-export function apiRegister(name: string, email: string, password: string, password_confirmation: string) {
+export function apiRegister( name: string,  email: string,  password: string,  password_confirmation: string) {
   return request('POST', '/auth/register', { name, email, password, password_confirmation });
 }
 
@@ -60,10 +55,7 @@ export function apiMe() {
   return request('GET', '/auth/me');
 }
 
-// ---------------------------------------------------------------------------
 // Profile
-// ---------------------------------------------------------------------------
-
 export function apiGetProfile() {
   return request('GET', '/profile');
 }
@@ -80,10 +72,7 @@ export function apiDeleteAccount(password: string) {
   return request('DELETE', '/profile', { password });
 }
 
-// ---------------------------------------------------------------------------
 // Courses
-// ---------------------------------------------------------------------------
-
 export function apiGetCourses() {
   return request('GET', '/courses');
 }
@@ -125,10 +114,7 @@ export function apiForceDeleteCourse(id: number) {
   return request('DELETE', `/courses/${id}/force`);
 }
 
-// ---------------------------------------------------------------------------
 // Notes
-// ---------------------------------------------------------------------------
-
 export function apiGetNotes(courseId: number) {
   return request('GET', `/courses/${courseId}/notes`);
 }

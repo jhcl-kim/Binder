@@ -2,10 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import * as SecureStore from 'expo-secure-store';
 import { apiLogin, apiLogout, apiMe, apiRegister } from '../services/api';
 
-// ---------------------------------------------------------------------------
 // Types
-// ---------------------------------------------------------------------------
-
 type User = {
   id: number;
   name: string;
@@ -16,16 +13,24 @@ type User = {
 type AuthContextValue = {
   user: User | null;
   isLoading: boolean;
-  login: (email: string, password: string) => Promise<void>;
-  register: (name: string, email: string, password: string, confirmPassword: string) => Promise<void>;
+
+  login: (
+    email: string, 
+    password: string
+  ) => Promise<void>;
+
+  register: (
+    name: string, 
+    email: string, 
+    password: string, 
+    confirmPassword: string
+  ) => Promise<void>;
+  
   logout: () => Promise<void>;
   setUser: (user: User | null) => void;
 };
 
-// ---------------------------------------------------------------------------
 // Context
-// ---------------------------------------------------------------------------
-
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
@@ -41,10 +46,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           const data = await apiMe();
           setUser(data.user);
         }
-      } catch {
-        // Token invalid or expired — clear it.
+      } 
+      catch {
         await SecureStore.deleteItemAsync('token');
-      } finally {
+      } 
+      finally {
         setIsLoading(false);
       }
     }
@@ -66,8 +72,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   async function logout() {
     try {
       await apiLogout();
-    } catch {
-      // Even if the API call fails, clear the local token.
+    } 
+    catch {
+      // blank so that even if the API call fails, clear the local token.
     }
     await SecureStore.deleteItemAsync('token');
     setUser(null);
@@ -82,6 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+  if (!ctx) 
+    throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 }

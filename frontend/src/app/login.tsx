@@ -23,9 +23,11 @@ export default function LoginScreen() {
     setError('');
     try {
       await login(email, password);
-    } catch (e: unknown) {
+    } 
+    catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Login failed.');
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   }
@@ -35,6 +37,7 @@ export default function LoginScreen() {
       <View style={[styles.card, darkMode && styles.cardDark]}>
         <Text style={[styles.appName, darkMode && styles.textLight]}>Binder</Text>
         <Text style={[styles.subtitle, darkMode && styles.textMuted]}>Course Planner</Text>
+        <Text style={[styles.catchPhrase]}>"What if your notes actually taught you back?"</Text>
 
         <TextInput
           style={[styles.input, darkMode && styles.inputDark]}
@@ -46,14 +49,7 @@ export default function LoginScreen() {
           keyboardType="email-address"
         />
         <View style={[styles.passwordBox, darkMode && styles.inputDark]}>
-          <TextInput
-            style={[styles.passwordInput, darkMode && styles.textLight]}
-            placeholder="Password"
-            placeholderTextColor="#7A8AA8"
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry={!showPassword}
-          />
+          <TextInput style={[styles.passwordInput, darkMode && styles.textLight]} placeholder="Password" placeholderTextColor="#7A8AA8" value={password} onChangeText={setPassword} secureTextEntry={!showPassword}/>
           <Pressable onPress={() => setShowPassword(!showPassword)} accessibilityLabel={showPassword ? 'Hide password' : 'Show password'} hitSlop={10}>
             <Ionicons name={showPassword ? 'eye-off-outline' : 'eye-outline'} size={22} color="#5B6B8C" />
           </Pressable>
@@ -64,10 +60,11 @@ export default function LoginScreen() {
         <Pressable style={styles.btn} onPress={() => void handleLogin()} disabled={loading}>
           {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Login</Text>}
         </Pressable>
+        
 
         <Link href="/register" asChild>
           <Pressable style={styles.linkBtn}>
-          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Don&apos;t have an account? <Text style={styles.linkBold}>Register</Text></Text>
+          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Don't have an account? <Text style={styles.linkBold}>Register</Text></Text>
           </Pressable>
         </Link>
       </View>
@@ -82,7 +79,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
-  screenDark: { backgroundColor: '#000' },
+  screenDark: { 
+    backgroundColor: '#000' 
+  },
   card: {
     backgroundColor: '#fff',
     borderRadius: 16,
@@ -90,22 +89,38 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE7F8',
   },
-  cardDark: { backgroundColor: '#000', borderColor: '#2D3D58' },
+  cardDark: { 
+    backgroundColor: '#000', 
+    borderColor: '#2D3D58' 
+  },
   appName: {
     fontSize: 32,
     fontWeight: '800',
     color: '#0F2A5C',
     textAlign: 'center',
   },
-  textLight: { color: '#E6EEFF' },
-  textMuted: { color: '#A8B5CE' },
+  textLight: { 
+    color: '#E6EEFF' 
+  },
+  textMuted: { 
+    color: '#d7c8ee' 
+  },
   subtitle: {
-    fontSize: 15,
+    fontSize: 17,
     color: '#6B7A99',
+    textAlign: 'center'
+  },
+  catchPhrase: {
+    fontSize: 14,
+    color: '#1f85f9',
     textAlign: 'center',
     marginBottom: 32,
   },
-  inputDark: { backgroundColor: '#000', borderColor: '#38527B', color: '#E6EEFF' },
+  inputDark: { 
+    backgroundColor: '#000', 
+    borderColor: '#38527B', 
+    color: '#E6EEFF' 
+  },
   input: {
     backgroundColor: '#F6F9FF',
     borderWidth: 1,

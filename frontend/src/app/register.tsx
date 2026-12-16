@@ -30,9 +30,11 @@ export default function RegisterScreen() {
     setError('');
     try {
       await register(name, email, password, confirmPassword);
-    } catch (e: unknown) {
+    } 
+    catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Registration failed.');
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   }
@@ -42,36 +44,10 @@ export default function RegisterScreen() {
       <View style={[styles.card, darkMode && styles.cardDark]}>
         <Text style={[styles.heading, darkMode && styles.textLight]}>Create account</Text>
 
-        <TextInput
-          style={[styles.input, darkMode && styles.inputDark]}
-          placeholder="Full name"
-          placeholderTextColor="#7A8AA8"
-          value={name}
-          onChangeText={setName}
-        />
-        <TextInput
-          style={[styles.input, darkMode && styles.inputDark]}
-          placeholder="Email"
-          placeholderTextColor="#7A8AA8"
-          value={email}
-          onChangeText={setEmail}
-          autoCapitalize="none"
-          keyboardType="email-address"
-        />
-        <PasswordInput
-          placeholder="Password"
-          value={password}
-          onChangeText={setPassword}
-          visible={showPassword}
-          onToggle={() => setShowPassword(!showPassword)}
-        />
-        <PasswordInput
-          placeholder="Confirm password"
-          value={confirmPassword}
-          onChangeText={setConfirmPassword}
-          visible={showConfirmPassword}
-          onToggle={() => setShowConfirmPassword(!showConfirmPassword)}
-        />
+        <TextInput style={[styles.input, darkMode && styles.inputDark]} placeholder="Full name" placeholderTextColor="#7A8AA8" value={name} onChangeText={setName}/>
+        <TextInput style={[styles.input, darkMode && styles.inputDark]} placeholder="Email" placeholderTextColor="#7A8AA8" value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address"/>
+        <PasswordInput placeholder="Password" value={password} onChangeText={setPassword} visible={showPassword} onToggle={() => setShowPassword(!showPassword)}/>
+        <PasswordInput placeholder="Confirm password" value={confirmPassword} onChangeText={setConfirmPassword} visible={showConfirmPassword} onToggle={() => setShowConfirmPassword(!showConfirmPassword)}/>
 
         {error !== '' && <Text style={styles.error}>{error}</Text>}
 
@@ -81,7 +57,7 @@ export default function RegisterScreen() {
 
         <Link href="/login" asChild>
           <Pressable style={styles.linkBtn}>
-          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Already have an account? <Text style={styles.linkBold}>Login</Text></Text>
+            <Text style={[styles.linkText, darkMode && styles.textMuted]}>Already have an account? <Text style={styles.linkBold}> Login</Text></Text>
           </Pressable>
         </Link>
       </View>
@@ -98,14 +74,7 @@ function PasswordInput({ placeholder, value, onChangeText, visible, onToggle }: 
 }) {
   return (
     <View style={styles.passwordBox}>
-      <TextInput
-        style={styles.passwordInput}
-        placeholder={placeholder}
-        placeholderTextColor="#7A8AA8"
-        value={value}
-        onChangeText={onChangeText}
-        secureTextEntry={!visible}
-      />
+      <TextInput style={styles.passwordInput} placeholder={placeholder} placeholderTextColor="#7A8AA8" value={value} onChangeText={onChangeText} secureTextEntry={!visible}/>
       <Pressable onPress={onToggle} accessibilityLabel={visible ? `Hide ${placeholder}` : `Show ${placeholder}`} hitSlop={10}>
         <Ionicons name={visible ? 'eye-off-outline' : 'eye-outline'} size={22} color="#5B6B8C" />
       </Pressable>
@@ -120,7 +89,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 24,
   },
-  screenDark: { backgroundColor: '#000' },
+  screenDark: { 
+    backgroundColor: '#000' 
+  },
   card: {
     backgroundColor: '#fff',
     borderRadius: 16,
@@ -128,9 +99,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#DCE7F8',
   },
-  cardDark: { backgroundColor: '#000', borderColor: '#2D3D58' },
-  textLight: { color: '#E6EEFF' },
-  textMuted: { color: '#A8B5CE' },
+  cardDark: { 
+    backgroundColor: '#000', 
+    borderColor: '#2D3D58' 
+  },
+  textLight: { 
+    color: '#E6EEFF' 
+  },
+  textMuted: { 
+    color: '#A8B5CE' 
+  },
   heading: {
     fontSize: 26,
     fontWeight: '800',
@@ -138,7 +116,11 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     marginBottom: 24,
   },
-  inputDark: { backgroundColor: '#000', borderColor: '#38527B', color: '#E6EEFF' },
+  inputDark: { 
+    backgroundColor: '#000', 
+    borderColor: '#38527B', 
+    color: '#E6EEFF' 
+  },
   input: {
     backgroundColor: '#F6F9FF',
     borderWidth: 1,

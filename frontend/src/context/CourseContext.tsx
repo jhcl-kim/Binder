@@ -2,10 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { apiGetCourses, apiGetTrashedCourses, apiGetTrashedNotes, apiCreateCourse, apiDeleteCourse, apiRestoreCourse, apiForceDeleteCourse, apiCreateNote, apiUpdateNote, apiDeleteNote, apiRestoreNote, apiForceDeleteNote,} from '../services/api';
 import { useAuth } from './AuthContext';
 
-// ---------------------------------------------------------------------------
 // Types
-// ---------------------------------------------------------------------------
-
 export type CourseNote = {
     id: number;
     text: string;
@@ -63,10 +60,7 @@ type CourseContextValue = {
     permanentlyDeleteNote: (noteId: number) => Promise<void>;
 };
 
-// ---------------------------------------------------------------------------
 // Context
-// ---------------------------------------------------------------------------
-
 const CourseContext = createContext<CourseContextValue | undefined>(undefined);
 
 async function fetchAll() {
@@ -129,7 +123,6 @@ export function CourseProvider({ children }: { children: ReactNode }) {
         isLoading,
         error,
         refreshData,
-
         addCourse: async (course) => {
             await apiCreateCourse(course);
             await refreshData();

@@ -22,13 +22,15 @@ export default function HomeScreen() {
   async function loadThought() {
     try {
       const response = await fetch(`https://api.adviceslip.com/advice?time=${Date.now()}`);
-      if (!response.ok) throw new Error('Could not load thought.');
+      if (!response.ok) 
+        throw new Error('Could not load thought.');
 
       const data = await response.json();
       setThought(data.slip.advice);
-    } catch {
-      // Keep the study tip already displayed when the public API is unavailable.
-    } finally {
+    } 
+    catch {
+    } 
+    finally {
       setThoughtLoading(false);
     }
   }
@@ -56,8 +58,12 @@ export default function HomeScreen() {
 
   function confirmDelete(id: number) {
     Alert.alert('Move course to Trash?', 'You can restore it later from Trash.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Move to Trash', style: 'destructive', onPress: () => void handleDelete(id) },
+      { 
+        text: 'Cancel', style: 'cancel' 
+      },
+      { 
+        text: 'Move to Trash', style: 'destructive', onPress: () => void handleDelete(id) 
+      },
     ]);
   }
 
@@ -72,9 +78,10 @@ export default function HomeScreen() {
 
       <Text style={[styles.heading, darkMode && styles.textLight]}>My Courses</Text>
       <View style={[styles.thoughtCard, darkMode && styles.thoughtCardDark]}>
-        <Text style={styles.thoughtTitle}>Thought and Advice</Text>
-        <Text style={styles.thoughtText}>{thoughtLoading ? 'Loading a study thought...' : `“${thought}”`}</Text>
+        <Text style={[styles.thoughtTitle, darkMode && styles.thoughtTitleDark]}>Thought and Advice</Text>
+        <Text style={[styles.thoughtText, darkMode && styles.thoughtTextDark]}>{thoughtLoading ? 'Loading a study thought...' : `“${thought}”`}</Text>
       </View>
+
       {actionError !== '' && <Text style={styles.error}>{actionError}</Text>}
 
       <ScrollView contentContainerStyle={styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor="#1D4ED8" />}>
@@ -167,7 +174,13 @@ const styles = StyleSheet.create({
   },
   thoughtCardDark: { backgroundColor: '#15382F', borderColor: '#28745D' },
   thoughtTitle: { fontSize: 14, fontWeight: '700', color: '#047857', marginBottom: 6 },
+  thoughtTitleDark: { 
+    color: '#d7d8da' 
+  },
   thoughtText: { fontSize: 15, lineHeight: 21, color: '#064E3B' },
+  thoughtTextDark: { 
+    color: '#b7b8b9' 
+  },
   thoughtAuthor: { fontSize: 13, color: '#047857', marginTop: 8, textAlign: 'right' },
   list: { 
     paddingHorizontal: 16, 

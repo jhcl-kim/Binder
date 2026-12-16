@@ -33,42 +33,38 @@ export default function TrashScreen() {
     try {
       await action();
       setError('');
-    } catch {
+    } 
+    catch {
       setError('Action failed. Try again.');
     }
   }
 
   function confirmPermanentDelete(action: () => Promise<void>) {
-    Alert.alert('Delete permanently?', 'This cannot be undone.', [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: () => void run(action) },
-    ]);
+    Alert.alert('Delete permanently?', 'This cannot be undone.', [{ 
+      text: 'Cancel', 
+      style: 'cancel' 
+    },{ 
+      text: 'Delete', 
+      style: 'destructive', 
+      onPress: () => void run(action) 
+    },]);
   }
 
   return (
     <View style={[styles.screen, darkMode && styles.screenDark]}>
-      {/* Tab switcher */}
       <View style={[styles.switcher, darkMode && styles.switcherDark]}>
-        <Pressable
-          style={[styles.tabBtn, tab === 'courses' && styles.tabBtnActive]}
-          onPress={() => setTab('courses')}
-        >
+        <Pressable style={[styles.tabBtn, tab === 'courses' && styles.tabBtnActive]} onPress={() => setTab('courses')} >
           <Text style={[styles.tabText, tab === 'courses' && styles.tabTextActive]}>Courses</Text>
         </Pressable>
-        <Pressable
-          style={[styles.tabBtn, tab === 'notes' && styles.tabBtnActive]}
-          onPress={() => setTab('notes')}
-        >
+
+        <Pressable style={[styles.tabBtn, tab === 'notes' && styles.tabBtnActive]} onPress={() => setTab('notes')} >
           <Text style={[styles.tabText, tab === 'notes' && styles.tabTextActive]}>Notes</Text>
         </Pressable>
       </View>
 
       {error !== '' && <Text style={styles.error}>{error}</Text>}
 
-      <ScrollView
-        contentContainerStyle={styles.list}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor="#1D4ED8" />}
-      >
+      <ScrollView contentContainerStyle={styles.list} refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor="#1D4ED8" />} >
         {tab === 'courses' ? (
           trashedCourses.length === 0 ? (
             <Text style={styles.empty}>No deleted courses.</Text>

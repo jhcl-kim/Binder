@@ -67,48 +67,37 @@ export default function DetailsScreen() {
     try {
       await updateNote(editingNote.id, editText.trim());
       setEditingNote(null);
-    } catch (e: unknown) {
+    } 
+    catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Could not update note. Try again.');
-    } finally {
+    } 
+    finally {
       setUpdating(false);
     }
   }
 
   return (
     <View style={[styles.screen, darkMode && styles.screenDark]}>
-      <ScrollView
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor="#1D4ED8" />}
-      >
-        {/* Course banner */}
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => void handleRefresh()} tintColor="#1D4ED8" />} >
         <View style={styles.banner}>
           <View style={[styles.badge, { backgroundColor: course.color }]}>
             <Text style={styles.badgeText}>{course.code}</Text>
           </View>
+
           <View style={{ flex: 1, marginLeft: 16 }}>
             <Text style={styles.title}>{course.title}</Text>
             <Text style={styles.meta}>{course.units} Units • {course.year}</Text>
           </View>
         </View>
 
-        {/* Info rows */}
         <View style={[styles.infoCard, darkMode && styles.cardDark]}>
           <InfoRow label="Instructor" value={course.instructor} />
           <InfoRow label="Schedule" value={course.schedule} />
           <InfoRow label="Room" value={course.room} />
         </View>
 
-        {/* Notes */}
         <Text style={styles.sectionTitle}>My Notes</Text>
-        <TextInput
-          style={[styles.noteInput, darkMode && styles.cardDark]}
-          placeholder="Write a note..."
-          placeholderTextColor="#7A8AA8"
-          value={draft}
-          onChangeText={setDraft}
-          multiline
-        />
+        <TextInput style={[styles.noteInput, darkMode && styles.cardDark]} placeholder="Write a note..." placeholderTextColor="#7A8AA8" value={draft} onChangeText={setDraft} multiline/>
         <Pressable style={styles.addBtn} onPress={() => void handleAddNote()} disabled={saving}>
           {saving ? <ActivityIndicator color="#fff" /> : <Text style={styles.addBtnText}>Add note</Text>}
         </Pressable>
@@ -127,6 +116,7 @@ export default function DetailsScreen() {
                   <Pressable onPress={() => openEdit(note)} style={styles.editBtn}>
                     <Text style={styles.editText}>Edit</Text>
                   </Pressable>
+
                   <Pressable onPress={() => void handleDeleteNote(note.id)}>
                     <Text style={styles.deleteText}>Move to trash</Text>
                   </Pressable>
@@ -137,25 +127,17 @@ export default function DetailsScreen() {
         )}
       </ScrollView>
 
-      {/* Edit Note Modal */}
       <Modal visible={editingNote !== null} transparent animationType="fade" onRequestClose={() => setEditingNote(null)}>
         <View style={styles.modalOverlay}>
           <View style={styles.modalCard}>
             <Text style={styles.modalTitle}>Edit Note</Text>
-            <TextInput
-              style={styles.modalInput}
-              value={editText}
-              onChangeText={setEditText}
-              multiline
-              autoFocus
-              placeholder="Note text..."
-              placeholderTextColor="#7A8AA8"
-            />
+            <TextInput style={styles.modalInput} value={editText} onChangeText={setEditText} multiline autoFocus placeholder="Note text..." placeholderTextColor="#7A8AA8"/>
             {error !== '' && <Text style={styles.error}>{error}</Text>}
             <View style={styles.modalActions}>
               <Pressable style={styles.cancelBtn} onPress={() => setEditingNote(null)} disabled={updating}>
                 <Text style={styles.cancelBtnText}>Cancel</Text>
               </Pressable>
+
               <Pressable style={styles.saveBtn} onPress={() => void handleSaveEdit()} disabled={updating}>
                 {updating ? <ActivityIndicator color="#fff" size="small" /> : <Text style={styles.saveBtnText}>Save</Text>}
               </Pressable>
@@ -207,7 +189,6 @@ const styles = StyleSheet.create({
   editBtn: {},
   editText: { fontSize: 13, color: '#1D4ED8', fontWeight: '600' },
   deleteText: { fontSize: 13, color: '#C0392B' },
-  // Modal
   modalOverlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', padding: 24 },
   modalCard: { backgroundColor: '#fff', borderRadius: 14, padding: 20 },
   modalTitle: { fontSize: 18, fontWeight: '700', color: '#0F2A5C', marginBottom: 12 },

@@ -19,7 +19,8 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       try {
         const savedTheme = await SecureStore.getItemAsync(THEME_KEY);
         setDarkModeState(savedTheme === 'true');
-      } finally {
+      } 
+      finally {
         setIsLoadingTheme(false);
       }
     }
@@ -36,6 +37,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
 export function useTheme() {
   const context = useContext(ThemeContext);
-  if (!context) throw new Error('useTheme must be used within ThemeProvider');
+  if (!context) 
+    throw new Error('useTheme must be used within ThemeProvider');
   return context;
 }

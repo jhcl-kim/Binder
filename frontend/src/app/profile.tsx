@@ -30,9 +30,11 @@ export default function ProfileScreen() {
       const response = await apiUpdateProfile({ name: name.trim(), email: email.trim() });
       setUser(response.data);
       setMessage('Profile saved.');
-    } catch (e: unknown) {
+    } 
+    catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Could not save profile.');
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   }
@@ -48,6 +50,7 @@ export default function ProfileScreen() {
           <Pressable onPress={() => router.back()} hitSlop={10} accessibilityLabel="Go back">
             <Ionicons name="arrow-back" size={27} color={dark ? '#E6EEFF' : '#0F2A5C'} />
           </Pressable>
+
           <Text style={[styles.title, dark && styles.textLight]}>Profile</Text>
           <View style={styles.themeControl}>
             <Ionicons name={dark ? 'moon' : 'moon-outline'} size={22} color={dark ? '#FACC15' : '#0F2A5C'} />
@@ -59,6 +62,7 @@ export default function ProfileScreen() {
           <View style={[styles.avatar, dark && styles.avatarDark]}>
             <Text style={styles.avatarInitial}>{user?.name?.trim().charAt(0).toUpperCase() || '?'}</Text>
           </View>
+          
           <Text style={[styles.name, dark && styles.textLight]}>{user?.name}</Text>
           <Text style={[styles.email, dark && styles.textMuted]}>{user?.email}</Text>
         </View>
