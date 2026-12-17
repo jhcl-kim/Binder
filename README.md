@@ -4,7 +4,7 @@ Binder is a mobile course notebook and note planner built with **Expo / React Na
 [Download Binder for Android](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-08cba15c-1963-4e93-8a0e-5a04efae4199.apk)
 
 - **Version:** 1.0.0
-- **Android APK:** [Binder v1.0.0](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-8fee60d8-181d-4c9c-a6fa-809e53900204.apk)
+- **Android APK:** [Binder v1.0.0](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-08cba15c-1963-4e93-8a0e-5a04efae4199.apk)
 - **Production API:** https://binder-tbn5.onrender.com
 - **Repository:** https://github.com/jhcl-kim/Binder
 
@@ -150,7 +150,7 @@ Course and note routes verify ownership through the authenticated user. Trashed 
 
 ## Android installation
 
-1. Open the [Binder v1.0.0 APK](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-8fee60d8-181d-4c9c-a6fa-809e53900204.apk) on an Android device.
+1. Open the [Binder v1.0.0 APK](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-08cba15c-1963-4e93-8a0e-5a04efae4199.apk) on an Android device.
 2. Download the APK.
 3. If prompted, allow installation from the browser or file manager.
 4. Install and open Binder.
