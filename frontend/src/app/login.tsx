@@ -37,7 +37,7 @@ export default function LoginScreen() {
       <View style={[styles.card, darkMode && styles.cardDark]}>
         <Text style={[styles.appName, darkMode && styles.textLight]}>Binder</Text>
         <Text style={[styles.subtitle, darkMode && styles.textMuted]}>Course Planner</Text>
-        <Text style={[styles.catchPhrase]}>"What if your notes actually taught you back?"</Text>
+        <Text style={[styles.catchPhrase]}>&quot;What if your notes actually taught you back?&quot;</Text>
 
         <TextInput
           style={[styles.input, darkMode && styles.inputDark]}
@@ -64,7 +64,7 @@ export default function LoginScreen() {
 
         <Link href="/register" asChild>
           <Pressable style={styles.linkBtn}>
-          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Don't have an account? <Text style={styles.linkBold}>Register</Text></Text>
+          <Text style={[styles.linkText, darkMode && styles.textMuted]}>Don&apos;t have an account? <Text style={styles.linkBold}>Register</Text></Text>
           </Pressable>
         </Link>
       </View>
