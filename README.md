@@ -1,7 +1,7 @@
 # Binder
 Binder is a mobile course notebook and note planner built with **Expo / React Native** and a **Laravel API**. It lets users organize courses, keep course-specific notes, and recover or permanently remove deleted items.
 
-[Download Binder for Android](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-8fee60d8-181d-4c9c-a6fa-809e53900204.apk)
+[Download Binder for Android](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-08cba15c-1963-4e93-8a0e-5a04efae4199.apk)
 
 - **Version:** 1.0.0
 - **Android APK:** [Binder v1.0.0](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-8fee60d8-181d-4c9c-a6fa-809e53900204.apk)
