@@ -2,12 +2,16 @@ import { useState } from 'react';
 import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import { Link } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
+import { useNetInfo } from '@react-native-community/netinfo';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
+
+const OFFLINE_ERROR = 'No internet connection. Check your network and try again.';
 
 export default function LoginScreen() {
   const { login } = useAuth();
   const { darkMode } = useTheme();
+  const netInfo = useNetInfo();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -15,6 +19,10 @@ export default function LoginScreen() {
   const [loading, setLoading] = useState(false);
 
   async function handleLogin() {
+    if (netInfo.isConnected === false) {
+      setError(OFFLINE_ERROR);
+      return;
+    }
     if (!email || !password) {
       setError('Please enter your email and password.');
       return;
@@ -55,7 +63,9 @@ export default function LoginScreen() {
           </Pressable>
         </View>
 
-        {error !== '' && <Text style={styles.error}>{error}</Text>}
+        {(netInfo.isConnected === false || error !== '') && (
+          <Text style={styles.error}>{netInfo.isConnected === false ? OFFLINE_ERROR : error}</Text>
+        )}
 
         <Pressable style={styles.btn} onPress={() => void handleLogin()} disabled={loading}>
           {loading ? <ActivityIndicator color="#fff" /> : <Text style={styles.btnText}>Login</Text>}

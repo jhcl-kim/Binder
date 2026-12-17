@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import * as SecureStore from 'expo-secure-store';
+import NetInfo from '@react-native-community/netinfo';
 import { apiLogin, apiLogout, apiMe, apiRegister } from '../services/api';
 
 // Types
@@ -43,12 +44,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         const token = await SecureStore.getItemAsync('token');
         if (token) {
-          const data = await apiMe();
-          setUser(data.user);
+          const network = await NetInfo.fetch();
+          if (network.isConnected !== false) {
+            const data = await apiMe();
+            setUser(data.user);
+          }
         }
       } 
       catch {
-        await SecureStore.deleteItemAsync('token');
+        const network = await NetInfo.fetch();
+        if (network.isConnected !== false) {
+          await SecureStore.deleteItemAsync('token');
+        }
       } 
       finally {
         setIsLoading(false);

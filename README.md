@@ -36,6 +36,7 @@ Binder is a mobile course notebook and note planner built with **Expo / React Na
 
 ### Experience
 - Light and dark themes persisted in secure local storage
+- Automatic app-wide offline warning with an inline login-screen error
 - Bottom navigation for Home, Add Course, Trash, and Profile
 - Daily rotating advice from the Advice Slip API on the Home screen
 - Loading, validation, connection, and destructive-action feedback
@@ -256,6 +257,7 @@ npm run lint
 
 ## Current implementation notes
 - The app is network-dependent; it does not provide offline course or note storage.
+- Connectivity changes are monitored with React Native NetInfo. When the app is offline, a red warning banner appears and login attempts are blocked until connectivity returns.
 - Registration requires a unique email and a password of at least eight characters.
 - Course units must be from 1 to 30.
 - Note text is limited to 5,000 characters.
