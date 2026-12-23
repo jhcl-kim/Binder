@@ -5,7 +5,7 @@ Binder is a mobile course notebook and note planner built with **Expo / React Na
 
 - **Version:** 1.0.0
 - **Android APK:** [Binder v1.0.0](https://github.com/jhcl-kim/Binder/releases/download/v1.0.0/application-08cba15c-1963-4e93-8a0e-5a04efae4199.apk)
-- **Production API:** https://binder-tbn5.onrender.com
+- **Production API:** https://binder-xxx.onrender.com
 - **Repository:** https://github.com/jhcl-kim/Binder
 
 ## Features
